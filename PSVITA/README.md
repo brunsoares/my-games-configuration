@@ -2,6 +2,8 @@
 
 Este arquivo registra a configuração do console e os passos realizados no PC, para consulta em caso de manutenção ou reinstalação.
 
+> Esta pasta contém somente esta documentação; não há scripts de instalação ou configuração do PS Vita neste repositório. Os aplicativos e guias mencionados são ferramentas e referências externas.
+
 ## Dados do console
 
 | Item | Informação |
@@ -45,7 +47,7 @@ Referências: [guia YAMT](https://vita.hacks.guide/yamt) e [guia StorageMgr](htt
 
 ## Jogos e backups
 
-As anotações originais também citavam ROMs e NoPayStation. Esses itens dizem respeito a conteúdo de jogos, não são necessários para instalar HENlo, VitaShell, VitaDeploy ou Adrenaline. As demais pastas desse projeto mostram **scripts** para configurar os jogos adequadamente.
+As anotações originais também citavam ROMs e NoPayStation. Esses itens dizem respeito a conteúdo de jogos, não são necessários para instalar HENlo, VitaShell, VitaDeploy ou Adrenaline. Para preparar arquivos de PS1 e PSP para uso no Adrenaline, consulte os scripts documentados em [PS1](../PS1/README.md) e [PSP](../PSP/README.md); eles não instalam nem configuram o desbloqueio do Vita.
 
 ## RetroFlow — visualização personalizada dos jogos
 

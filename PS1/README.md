@@ -10,30 +10,15 @@ O formato PBP permite executar jogos de PS1 através do Adrenaline no PS Vita.
 
 ```text
 PS1/
-├── isos_bruta/
-│   ├── Jogo 01/
-│   │   ├── jogo.cue
-│   │   └── jogo.bin
-│   ├── Jogo 02/
-│   │   ├── jogo.cue
-│   │   └── jogo.bin
-│   └── ...
-│
-├── iso_convertida/
-│   ├── Jogo 01/
-│   │   └── jogo.PBP
-│   ├── Jogo 02/
-│   │   └── jogo.PBP
-│   └── ...
-│
-├── converter_to_pbp.ps1
+├── README.md
+├── convert_to_pbp_psxpackager.ps1
 └── create_structure_folders.ps1
 ```
 
-- **isos_bruta:** contém os jogos originais em BIN/CUE.
-- **iso_convertida:** recebe os jogos convertidos para PBP.
-- **converter_to_pbp.ps1:** script responsável pela conversão automatizada.
-- **create_structure_folders.ps1:** organiza arquivos PBP para uso no Adrenaline.
+Os diretórios com jogos de origem e convertidos são escolhidos por configuração nos scripts e não fazem parte do conteúdo versionado deste repositório.
+
+- **`convert_to_pbp_psxpackager.ps1`:** converte os CUEs encontrados nas subpastas do diretório de origem e cria uma pasta correspondente no destino.
+- **`create_structure_folders.ps1`:** organiza arquivos PBP que estejam diretamente no diretório indicado, movendo cada um para uma pasta própria como `EBOOT.PBP`.
 
 ## Requisitos
 
@@ -47,13 +32,13 @@ PS1/
 Antes de executar, configure os caminhos no início do arquivo `convert_to_pbp_psxpackager.ps1`:
 
 ```powershell
-$PsxPackager = "C:\PSXPackager\psxpackager.exe"
-$Origem = "B:\PS1\isos_bruta"
-$Destino = "B:\PS1\iso_convertida"
+$PsxPackager = "B:\<diretorio_instalacao_psxpackager>\psxpackager.exe"
+$Origem = "B:\<diretorio_dos_arquivos_bin_cue>\jogos_bruto"
+$Destino = "B:\<diretorio_de_saida>\jogos_convertidos"
 $Compressao = 5
 ```
 
-O nível de compressão pode variar de 0 a 9.
+Substitua os caminhos de exemplo por caminhos existentes no seu computador. O nível de compressão pode variar de 0 a 9.
 
 ## Execução
 
@@ -65,8 +50,8 @@ Abra o PowerShell na pasta do script e execute:
 
 O script realiza automaticamente:
 
-1. Identificação das pastas dos jogos na origem.
-2. Localização dos arquivos CUE.
+1. Identificação das subpastas de jogos na origem.
+2. Localização dos arquivos CUE diretamente dentro de cada subpasta.
 3. Criação das respectivas pastas no destino.
 4. Conversão dos arquivos para PBP.
 5. Exibição do progresso e identificação de erros.
@@ -82,19 +67,17 @@ O script realiza automaticamente:
 
 ## Resultado
 
-Ao finalizar, a pasta `iso_convertida` conterá os jogos no formato PBP, organizados individualmente e prontos para transferência ao PS Vita e utilização pelo Adrenaline.
+Ao finalizar, o diretório configurado em `$Destino` conterá os jogos no formato PBP, organizados individualmente e prontos para transferência ao PS Vita e utilização pelo Adrenaline.
 
 ## Organizar arquivos PBP para o Adrenaline
 
-O script `create_structure_folders.ps1` organiza os arquivos `.PBP` que estão diretamente na pasta de origem. Para cada arquivo, cria uma subpasta com o nome do jogo e move o arquivo para ela como `EBOOT.PBP`. Se a subpasta já existir, o jogo é ignorado.
+O script `create_structure_folders.ps1` organiza os arquivos `.PBP` que estão diretamente na pasta configurada em `$SourcePath`; ele não procura recursivamente em subpastas. Para cada arquivo, cria uma subpasta com o nome do jogo e move o arquivo para ela como `EBOOT.PBP`. Se a subpasta já existir, o jogo é ignorado.
 
-Antes de executar, ajuste `$SourcePath` no início do script para apontar para a pasta que contém os arquivos PBP. Depois, abra o PowerShell na pasta `PS1` e execute:
+Antes de executar, ajuste `$SourcePath` no início do script para apontar para a pasta que contém os arquivos PBP diretamente. O script move os arquivos, portanto faça uma cópia antes se quiser preservar os originais. Depois, abra o PowerShell na pasta `PS1` e execute:
 
 ```powershell
 .\create_structure_folders.ps1
 ```
-
-O script move os arquivos originais; ele não cria cópias.
 
 ## Referências
 

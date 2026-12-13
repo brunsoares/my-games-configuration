@@ -10,34 +10,25 @@ A conversão é realizada pelo **MaxCSO**, utilizando o formato CSO1 e blocos de
 
 ```text
 PSP/
-├── maxcso.exe
-├── converter_to_cso.ps1
-│
-├── iso_bruta/
-│   ├── Jogo 1.iso
-│   ├── Jogo 2.iso
-│   └── ...
-│
-└── iso_convertida/
-    ├── Jogo 1.cso
-    ├── Jogo 2.cso
-    └── ...
+├── README.md
+└── otimization_to_cso.ps1
 ```
 
-- `maxcso.exe`: ferramenta responsável pela conversão.
-- `converter_to_cso.ps1`: script PowerShell que automatiza o processo.
-- `iso_bruta/`: diretório dos arquivos ISO originais.
-- `iso_convertida/`: diretório de destino dos arquivos CSO.
+O repositório contém apenas o README e o script. O MaxCSO e os diretórios com os jogos são externos e devem ser configurados no início de `otimization_to_cso.ps1`:
+
+- `$MaxCSO`: caminho do executável `maxcso.exe`.
+- `$Origem`: diretório que contém diretamente os arquivos ISO.
+- `$Destino`: diretório que receberá os arquivos CSO.
 
 ## Requisitos
 
 - Windows com PowerShell.
-- MaxCSO instalado ou disponível no diretório configurado no script.
+- Executável MaxCSO (`maxcso.exe`) disponível no caminho configurado no script.
 - Arquivos de jogos PSP no formato `.ISO`.
 
 ## Configuração
 
-Antes de executar, confira os caminhos configurados no início do arquivo `converter_to_cso.ps1`:
+Antes de executar, confira os caminhos configurados no início do arquivo `otimization_to_cso.ps1`:
 
 - Caminho do executável MaxCSO.
 - Diretório de origem.
@@ -47,15 +38,15 @@ Antes de executar, confira os caminhos configurados no início do arquivo `conve
 
 ## Execução
 
-1. Coloque os arquivos ISO na pasta `iso_bruta`.
+1. Coloque os arquivos ISO diretamente no diretório configurado em `$Origem`.
 2. Abra o PowerShell no diretório do script.
 3. Execute:
 
 ```powershell
-.\converter_to_cso.ps1
+.\otimization_to_cso.ps1
 ```
 
-O script percorre os arquivos ISO e realiza a conversão para CSO.
+O script percorre os arquivos ISO diretamente na origem e grava os CSOs no destino configurado.
 
 ## Comportamento do script
 

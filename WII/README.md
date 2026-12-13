@@ -2,6 +2,8 @@
 
 Documentação pessoal do processo de desbloqueio, conversão de região e preparação do Nintendo Wii para execução de jogos e homebrews.
 
+> Esta pasta contém somente esta documentação; não há scripts de desbloqueio, conversão ou preparação de jogos do Wii neste repositório. Os programas citados são ferramentas externas e seus procedimentos devem ser consultados nas referências indicadas.
+
 ## 1. Informações do console
 
 - **Modelo:** Nintendo Wii original

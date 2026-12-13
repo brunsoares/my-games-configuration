@@ -51,7 +51,7 @@ A formatação pode ser realizada pelo Gerenciamento de Disco do Windows ou por 
 
 ## Estrutura esperada da mídia
 
-Os scripts utilizam inicialmente a unidade `B:\` como referência. A estrutura final da mídia deve seguir este padrão:
+Configure nos dois scripts o mesmo diretório-base da mídia no lugar dos caminhos de exemplo iniciados por `B:\`. O inventário lê apenas arquivos `.iso` colocados diretamente nesse diretório-base e salva o CSV nele. Depois, organize as ISOs nas pastas `CD` e `DVD`, que são as pastas verificadas pelo script de renomeação. A estrutura final da mídia deve seguir este padrão:
 
 ```text
 B:\
@@ -82,9 +82,9 @@ Os diretórios `ART`, `CFG` e `VMC` podem ser utilizados conforme os recursos ha
 
 ### 1. `create_inventory.py`
 
-Analisa as ISOs presentes no diretório de origem, abre o arquivo `SYSTEM.CNF` de cada imagem e tenta identificar o Game ID correspondente.
+Analisa somente os arquivos ISO diretamente no diretório configurado em `ORIGEM` (não percorre subpastas), abre o arquivo `SYSTEM.CNF` de cada imagem e tenta identificar o Game ID correspondente. Salva o relatório no caminho configurado em `RELATORIO`.
 
-O script gera o arquivo `B:\list_ps2_iso.csv` com as seguintes colunas:
+O script gera o arquivo `B:\<diretorio_base>\list_ps2_iso.csv` com as seguintes colunas:
 
 - `Arquivo`: nome original da ISO.
 - `Game ID`: identificador extraído da ISO.
@@ -102,7 +102,7 @@ Arquivos com resultados diferentes de um Game ID válido devem ser verificados m
 
 ### 2. `rename_iso.py`
 
-Lê o relatório `list_ps2_iso.csv` e procura os arquivos ISO nas pastas `B:\CD` e `B:\DVD`.
+Lê o CSV configurado em `CSV_PATH` e procura os arquivos ISO diretamente nas pastas `CD` e `DVD` sob o diretório-base configurado em `PASTAS_JOGOS`.
 
 Para cada correspondência encontrada, o script:
 
@@ -133,10 +133,10 @@ Organize as ISOs conforme a estrutura esperada pelos scripts.
 
 O fluxo recomendado é:
 
-1. Colocar as ISOs originais no diretório de origem configurado no inventário.
-2. Executar o inventário para identificar os Game IDs.
-3. Classificar os jogos nas pastas `CD` e `DVD`.
-4. Executar o script de renomeação.
+1. Ajustar `ORIGEM` e `RELATORIO` em `create_inventory.py` para o diretório-base de trabalho.
+2. Colocar temporariamente as ISOs diretamente nesse diretório e executar o inventário.
+3. Revisar o CSV e classificar as ISOs nas pastas `CD` e `DVD` desse mesmo diretório.
+4. Ajustar `CSV_PATH` e `PASTAS_JOGOS` em `rename_iso.py` para os mesmos caminhos e executar a renomeação.
 
 ### 3. Gere o inventário
 
@@ -146,10 +146,10 @@ Abra o PowerShell na pasta do projeto e execute:
 python create_inventory.py
 ```
 
-Ao finalizar, será criado o arquivo:
+Com os caminhos de exemplo ajustados, o arquivo será criado no diretório-base configurado, por exemplo:
 
 ```text
-B:\list_ps2_iso.csv
+B:\<diretorio_base>\list_ps2_iso.csv
 ```
 
 Revise o relatório e verifique se os Game IDs foram extraídos corretamente.
