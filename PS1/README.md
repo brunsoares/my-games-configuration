@@ -44,7 +44,7 @@ PS1/
 
 ## Configuração
 
-Antes de executar, configure os caminhos no início do arquivo `converter-ps1.ps1`:
+Antes de executar, configure os caminhos no início do arquivo `convert_to_pbp_psxpackager.ps1`:
 
 ```powershell
 $PsxPackager = "C:\PSXPackager\psxpackager.exe"
@@ -60,7 +60,7 @@ O nível de compressão pode variar de 0 a 9.
 Abra o PowerShell na pasta do script e execute:
 
 ```powershell
-.\converter-ps1.ps1
+.\convert_to_pbp_psxpackager.ps1
 ```
 
 O script realiza automaticamente:
